@@ -10,6 +10,13 @@ updates:
       # cannot open data folders made by the old one. Upgrade it by hand, with
       # a step that moves existing data across.
       - dependency-name: "@electric-sql/pglite"
+      # Types for the Node version AliOS runs on (24, in the Dockerfile and CI).
+      - dependency-name: "@types/node"
+        versions: [">=25"]
+      # The database driver production uses. CI runs on PGlite and never
+      # exercises it, so a major version is upgraded by hand and tested on Postgres.
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
