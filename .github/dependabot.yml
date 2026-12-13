@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # PGlite version bumps can move to a new PostgreSQL major version, which
+      # cannot open data folders made by the old one. Upgrade it by hand, with
+      # a step that moves existing data across.
+      - dependency-name: "@electric-sql/pglite"
     groups:
       minor-and-patch:
         update-types: [minor, patch]
