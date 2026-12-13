@@ -1,0 +1,31 @@
+name: Feature idea
+description: Suggest something new, or a change to how AliOS works.
+labels: ["feature", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start from the problem. A clear problem gets accepted much faster than a detailed solution.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem do you have?
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would solve it?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do instead today?
+  - type: dropdown
+    id: build
+    attributes:
+      label: Would you like to build it?
+      options:
+        - "Yes, once it's accepted"
+        - Maybe, with some guidance
+        - "No"

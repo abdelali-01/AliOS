@@ -1,0 +1,9 @@
+[Unit]
+Description=AliOS rules sweep and clean-ups (/api/cron/rules)
+After=alios.service
+
+[Service]
+Type=oneshot
+User=alios
+EnvironmentFile=/etc/alios/alios.env
+ExecStart=/bin/sh -c 'curl -fsS -m 300 -H "Authorization: Bearer $CRON_SECRET" http://127.0.0.1:3000/api/cron/rules'

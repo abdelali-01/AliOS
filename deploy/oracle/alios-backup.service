@@ -1,0 +1,8 @@
+[Unit]
+Description=AliOS nightly database backup to R2 (encrypted)
+After=postgresql.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/alios/backup.env
+ExecStart=/usr/local/bin/alios-backup

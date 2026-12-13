@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in AliOS doesn't work the way it should.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Found a security problem? Don't post it here: follow SECURITY.md.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Pipeline
+        2. Drag a lead to "Won"
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you run AliOS?
+      options:
+        - Hosted (alios.abdelalidev.com)
+        - Self-hosted
+        - Local development / demo
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.3.1 or a1b2c3d
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 140 on Windows, Safari on iPhone…
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, logs or anything else

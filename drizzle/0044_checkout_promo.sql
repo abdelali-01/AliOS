@@ -1,0 +1,1 @@
+ALTER TABLE "billing_checkouts" ADD COLUMN "promo_redemption_id" uuid;

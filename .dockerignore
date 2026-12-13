@@ -1,0 +1,23 @@
+# Never in the image: secrets, local databases, build output, tooling.
+.env*
+!.env.example
+.data
+.data-*
+node_modules
+.next
+.next-*
+.git
+.github
+.claude
+.agents
+.vercel
+graphify-out
+coverage
+deploy
+docs
+loadtest
+users.json
+loadtest-users.json
+k6-*.json
+*.tsbuildinfo
+npm-debug.log*

@@ -1,0 +1,1 @@
+ALTER TABLE "user_settings" ADD COLUMN "buddy_scenes" jsonb DEFAULT '{}'::jsonb NOT NULL;

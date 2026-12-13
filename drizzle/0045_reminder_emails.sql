@@ -1,0 +1,1 @@
+ALTER TABLE "user_settings" ADD COLUMN "reminder_emails_off_at" timestamp with time zone;
