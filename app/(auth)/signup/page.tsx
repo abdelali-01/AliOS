@@ -2,14 +2,12 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { SignupMethods } from "@/components/auth-methods";
+import { legalLinks } from "@/lib/edition";
 import { showGoogleButton } from "@/lib/google";
 import { t } from "@/lib/i18n";
 import { BlockSkeleton } from "@/components/ui/skeletons";
 
 export const metadata = { title: t("auth.signup.metaTitle") };
-
-/** The public site, where the Terms and the Privacy policy live. */
-const LANDING_URL = "https://get.abdelalidev.com";
 
 export default function SignUpPage() {
   return (
@@ -19,12 +17,9 @@ export default function SignUpPage() {
       <Suspense fallback={<BlockSkeleton height={124} />}>
         <Methods />
       </Suspense>
-      <p className="mt-5 text-center text-[12.5px] leading-relaxed text-muted">
-        {t("auth.signup.consentStart")}{" "}
-        <a href={`${LANDING_URL}/terms`} target="_blank" rel="noopener" className="font-medium text-ink underline underline-offset-2 hover:text-primary">{t("auth.signup.consentTerms")}</a>{" "}
-        {t("auth.signup.consentAnd")}{" "}
-        <a href={`${LANDING_URL}/privacy`} target="_blank" rel="noopener" className="font-medium text-ink underline underline-offset-2 hover:text-primary">{t("auth.signup.consentPrivacy")}</a>{t("auth.signup.consentEnd")}
-      </p>
+      <Suspense fallback={null}>
+        <Consent />
+      </Suspense>
       <p className="mt-8 text-center text-[13.5px] text-muted">
         {t("auth.signup.haveAccount")}{" "}
         <Link href="/login" className="font-semibold text-primary hover:underline">{t("auth.signup.signIn")}</Link>
@@ -41,4 +36,19 @@ export default function SignUpPage() {
 async function Methods() {
   await connection();
   return <SignupMethods google={showGoogleButton()} />;
+}
+
+/** The Terms and Privacy line, when this server has them (lib/edition.ts). */
+async function Consent() {
+  await connection();
+  const links = legalLinks();
+  if (!links) return null;
+  return (
+    <p className="mt-5 text-center text-[12.5px] leading-relaxed text-muted">
+      {t("auth.signup.consentStart")}{" "}
+      <a href={links.terms} target="_blank" rel="noopener" className="font-medium text-ink underline underline-offset-2 hover:text-primary">{t("auth.signup.consentTerms")}</a>{" "}
+      {t("auth.signup.consentAnd")}{" "}
+      <a href={links.privacy} target="_blank" rel="noopener" className="font-medium text-ink underline underline-offset-2 hover:text-primary">{t("auth.signup.consentPrivacy")}</a>{t("auth.signup.consentEnd")}
+    </p>
+  );
 }

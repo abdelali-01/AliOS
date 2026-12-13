@@ -76,6 +76,7 @@ Only the first three are required. Every optional feature turns itself off, and 
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | "Continue with Google" and Google Calendar: see [google.md](google.md). |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | The default file storage. Without them, workspaces connect their own bucket. |
 | `CRON_SECRET` | Protects the scheduled-jobs endpoint (below). |
+| `TERMS_URL`, `PRIVACY_URL` | Your Terms and Privacy policy, linked on the sign-up page. Without both, sign-up shows no legal line. |
 | `BILLING_MODE`, `SLICKPAY_*`, `TELEGRAM_*` | Selling AliOS as a hosted service. **Leave them unset when self-hosting:** then there's no trial, no plan limit and no lock, and the plan pages are hidden. |
 
 ## File storage
