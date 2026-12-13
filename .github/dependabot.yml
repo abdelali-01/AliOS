@@ -4,23 +4,26 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    # One pull request a week with every minor and patch update.
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
     ignore:
+      # Major versions are upgraded by hand: CI runs on PGlite only, so it
+      # can't vouch for a new major of the production driver (postgres), the
+      # compiler, or libraries whose behaviour changes. Security alerts still
+      # show under the repo's Security tab.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
       # PGlite version bumps can move to a new PostgreSQL major version, which
       # cannot open data folders made by the old one. Upgrade it by hand, with
       # a step that moves existing data across.
       - dependency-name: "@electric-sql/pglite"
-      # Types for the Node version AliOS runs on (24, in the Dockerfile and CI).
-      - dependency-name: "@types/node"
-        versions: [">=25"]
-      # The database driver production uses. CI runs on PGlite and never
-      # exercises it, so a major version is upgraded by hand and tested on Postgres.
-      - dependency-name: postgres
-        update-types: ["version-update:semver-major"]
-    groups:
-      minor-and-patch:
-        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    # One pull request a month for all actions.
+    groups:
+      actions:
+        patterns: ["*"]
