@@ -44,6 +44,26 @@ describe("which edition", () => {
       else process.env.BILLING_MODE = saved;
     }
   });
+
+  test("sign-up legal links: hosted defaults, self-hosted only when both are set", async () => {
+    const { legalLinks } = await import("./edition");
+    const saved = { mode: process.env.BILLING_MODE, terms: process.env.TERMS_URL, privacy: process.env.PRIVACY_URL };
+    const set = (k: string, v: string | undefined) => (v === undefined ? delete process.env[k] : (process.env[k] = v));
+    try {
+      set("TERMS_URL", undefined); set("PRIVACY_URL", undefined);
+      set("BILLING_MODE", undefined);
+      assert.equal(legalLinks(), null, "self-hosted shows no line by default");
+      set("TERMS_URL", "https://example.test/terms");
+      assert.equal(legalLinks(), null, "one link alone is not enough");
+      set("PRIVACY_URL", "https://example.test/privacy");
+      assert.deepEqual(legalLinks(), { terms: "https://example.test/terms", privacy: "https://example.test/privacy" });
+      set("TERMS_URL", undefined); set("PRIVACY_URL", undefined);
+      set("BILLING_MODE", "live");
+      assert.deepEqual(legalLinks(), { terms: "https://get.abdelalidev.com/terms", privacy: "https://get.abdelalidev.com/privacy" });
+    } finally {
+      set("BILLING_MODE", saved.mode); set("TERMS_URL", saved.terms); set("PRIVACY_URL", saved.privacy);
+    }
+  });
 });
 
 describe("no trial, no lock", () => {

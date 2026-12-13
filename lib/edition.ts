@@ -14,3 +14,19 @@ export function selfHosted(): boolean {
   const mode = process.env.BILLING_MODE;
   return mode !== "live" && mode !== "free";
 }
+
+/** Where the hosted AliOS keeps its Terms and Privacy policy. */
+const HOSTED_LEGAL_SITE = "https://get.abdelalidev.com";
+
+/**
+ * The Terms and Privacy policy that sign-up asks people to accept, or null to
+ * leave that line out. TERMS_URL and PRIVACY_URL set them; the hosted service
+ * falls back to its own pages, and a self-hosted server shows nothing unless
+ * both are set. Read at request time.
+ */
+export function legalLinks(): { terms: string; privacy: string } | null {
+  const hosted = !selfHosted();
+  const terms = process.env.TERMS_URL || (hosted ? `${HOSTED_LEGAL_SITE}/terms` : "");
+  const privacy = process.env.PRIVACY_URL || (hosted ? `${HOSTED_LEGAL_SITE}/privacy` : "");
+  return terms && privacy ? { terms, privacy } : null;
+}
