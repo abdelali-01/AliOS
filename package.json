@@ -34,7 +34,7 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1188.0",
     "@aws-sdk/s3-request-presigner": "^3.1188.0",
-    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite": "^0.5.17",
     "@fontsource/bricolage-grotesque": "^5.3.1",
     "@fontsource/schibsted-grotesk": "^5.3.1",
     "@modelcontextprotocol/server": "^2.5.0",
