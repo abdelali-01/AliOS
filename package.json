@@ -52,7 +52,7 @@
     "next": "16.5.1",
     "nodemailer": "^7.0.13",
     "otplib": "^13.6.0",
-    "postgres": "^3.4.9",
+    "postgres": "^3.4.11",
     "qrcode": "^1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
